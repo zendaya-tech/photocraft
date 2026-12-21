@@ -30,4 +30,6 @@ jobs:
     uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@main
     with:
       app-name: photocraft
-      app-dir: PhotoCraft
+      app-dir: Photozen
+      install-relative-path: Programs/Zendaya/Photozen
+      install-scope: perUser

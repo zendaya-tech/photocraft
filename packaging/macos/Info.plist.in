@@ -31,6 +31,10 @@
     <string>hu</string>
     <string>tr</string>
     <string>vi</string>
+    <string>sv</string>
+    <string>fi</string>
+    <string>da</string>
+    <string>nb</string>
   </array>
   <key>CFBundleDisplayName</key>
   <string>Photozen</string>
@@ -50,9 +54,9 @@
   <string>@SHORT_VERSION@</string>
   <key>CFBundleVersion</key>
   <string>@SHORT_VERSION@</string>
-  <key>PhotoCraftVersion</key>
+  <key>PhotozenVersion</key>
   <string>@VERSION@</string>
-  <key>PhotoCraftBuildCommit</key>
+  <key>PhotozenBuildCommit</key>
   <string>@BUILD_SHA@</string>
   <key>CFBundleIconFile</key>
   <string>Photozen</string>

@@ -157,7 +157,7 @@ fn replayed(s: &mut Session, id: LayerId, params: serde_json::Value) -> Vec<[f32
     })
     .unwrap();
     let doc = &s.active().unwrap().doc;
-    photocraft_compose::render(doc, doc.bounds()).px
+    photocraft_compose::render(doc, doc.bounds()).into_px()
 }
 
 #[test]
@@ -202,12 +202,12 @@ fn smart_displace_keeps_a_relative_map_path() {
     png(&d.join("map.png"), |_| [255, 255, 255]);
     let (mut s, id) = document(&d, &d.join("ramp.png"));
     let path = d.join("map.png").to_string_lossy().into_owned();
-    let unfiltered = photocraft_compose::render(&s.active().unwrap().doc, s.active().unwrap().doc.bounds()).px;
+    let unfiltered = photocraft_compose::render(&s.active().unwrap().doc, s.active().unwrap().doc.bounds()).into_px();
     s.execute("filter.distort.displace", json!({"layer": id.0, "mapPath": path, "horizontal": 50, "vertical": 0})).unwrap();
     let state = |s: &Session| {
         let doc = &s.active().unwrap().doc;
         let Some(LayerContent::Smart(sm)) = doc.layer(id).map(|l| &l.content) else { panic!("a smart object") };
-        (sm.smart_filters[0].params.clone(), photocraft_compose::render(doc, doc.bounds()).px)
+        (sm.smart_filters[0].params.clone(), photocraft_compose::render(doc, doc.bounds()).into_px())
     };
     let (params, displaced) = state(&s);
     assert_eq!(params["mapPath"], json!(path));
@@ -256,7 +256,7 @@ fn data_sets_and_footage_read_only_followed_files() {
     footage(&mut s, "blue.png").unwrap();
 }
 
-/// A link to a file PhotoCraft can't place (a text or settings file) is never embedded: a saved
+/// A link to a file Photozen can't place (a text or settings file) is never embedded: a saved
 /// PSD would otherwise carry bytes no reader can show as the layer's contents. The layer is
 /// written as pixels; Convert to Embedded and Relink refuse.
 #[test]
@@ -320,7 +320,7 @@ photocraft-shared-marker
     }
 }
 
-/// Package copies only linked files PhotoCraft can open: a link to a text file is listed as
+/// Package copies only linked files Photozen can open: a link to a text file is listed as
 /// missing and no copy of it is written into the package's Links folder.
 #[test]
 fn package_copies_only_links_to_images() {
