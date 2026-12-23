@@ -41,9 +41,9 @@ REPLACEMENTS = [
     ("https://getartcraft.com/apps/photocraft", "https://github.com/zendaya-tech/photocraft"),
     ("getartcraft.com/apps/photocraft", "github.com/zendaya-tech/photocraft"),
     # The tutorials are PhotoCraft's and still apply to Photozen: they keep their address.
-    ("https://getartcraft.com/tutorials", "https://getartcraft.com/@@tutorials"),
+    ("https://getartcraft.com/tutorials", "@@PHOTOZEN_TUTORIALS@@"),
     ("https://getartcraft.com", "https://github.com/zendaya-tech"),
-    ("https://getartcraft.com/@@tutorials", "https://getartcraft.com/tutorials"),
+    ("@@PHOTOZEN_TUTORIALS@@", "https://getartcraft.com/tutorials"),
     ("github.com/storytold/photocraft", "github.com/zendaya-tech/photocraft"),
     ("ArtCraft Website", "Zendaya Website"),
     ("ArtCraft", "Zendaya"),

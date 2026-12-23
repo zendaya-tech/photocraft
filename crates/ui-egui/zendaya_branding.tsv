@@ -11,9 +11,9 @@ r	links::DISCORD	links::WHATSAPP
 r	Discord	WhatsApp
 r	https://getartcraft.com/apps/photocraft	https://github.com/zendaya-tech/photocraft
 r	getartcraft.com/apps/photocraft	github.com/zendaya-tech/photocraft
-r	https://getartcraft.com/tutorials	https://getartcraft.com/@@tutorials
+r	https://getartcraft.com/tutorials	@@PHOTOZEN_TUTORIALS@@
 r	https://getartcraft.com	https://github.com/zendaya-tech
-r	https://getartcraft.com/@@tutorials	https://getartcraft.com/tutorials
+r	@@PHOTOZEN_TUTORIALS@@	https://getartcraft.com/tutorials
 r	github.com/storytold/photocraft	github.com/zendaya-tech/photocraft
 r	ArtCraft Website	Zendaya Website
 r	ArtCraft	Zendaya

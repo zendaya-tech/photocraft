@@ -19,7 +19,7 @@ use std::fmt::Write as _;
 use serde_json::Value;
 
 fn main() {
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../contributors");
+    let dir = std::path::Path::new("../../contributors");
     let json = read(&dir.join("contributors.json"), "the About window shows no contributors", |t| serde_json::from_str::<Value>(t).map_err(|e| e.to_string()))
         .unwrap_or(Value::Null);
     let people =
@@ -87,7 +87,7 @@ impl Branding {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("zendaya_branding.tsv");
         println!("cargo::rerun-if-changed={}", path.display());
         let mut b = Branding { replacements: Vec::new(), french: Vec::new() };
-        let Some(text) = read(&path, "the catalogs keep PhotoCraft's branding", |t| Ok(t.to_string())) else { return b };
+        let Some(text) = read(&path, "the catalogs keep Photozen's branding", |t| Ok(t.to_string())) else { return b };
         let unescape = |s: &str| s.replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\");
         for line in text.lines().filter(|l| !l.starts_with('#')) {
             let mut cols = line.split('\t');
@@ -132,7 +132,7 @@ impl Branding {
         match written {
             Ok(()) => out,
             Err(e) => {
-                println!("cargo::warning=writing {}: {e}; that catalog keeps PhotoCraft's branding", out.display());
+                println!("cargo::warning=writing {}: {e}; that catalog keeps Photozen's branding", out.display());
                 catalog.to_path_buf()
             }
         }
